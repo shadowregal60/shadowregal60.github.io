@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Genshin Beginner Course</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #0f172a;
+      color: white;
+    }
+
+    header {
+      background: #1e293b;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      color: #38bdf8;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      background: #0b1220;
+      padding: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 12px;
+      background: #334155;
+      border-radius: 8px;
+    }
+
+    nav a:hover {
+      background: #38bdf8;
+      color: black;
+    }
+
+    section {
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #0b1220;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #38bdf8;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #0ea5e9;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎮 Genshin Impact Beginner Course</h1>
+  <p>Learn the basics and start your journey in Teyvat</p>
+</header>
+
+<nav>
+  <a href="#intro">Intro</a>
+  <a href="#characters">Characters</a>
+  <a href="#combat">Combat</a>
+  <a href="#tips">Tips</a>
+</nav>
+
+<section id="intro">
+  <div class="card">
+    <h2>🌍 Introduction</h2>
+    <p>Genshin Impact is an open-world RPG where you explore Teyvat, unlock characters, and fight using elemental powers.</p>
+  </div>
+</section>
+
+<section id="characters">
+  <div class="card">
+    <h2>⚔️ Characters</h2>
+    <p>Characters have elements like Pyro, Hydro, Electro, and more. Build a balanced team for better combat.</p>
+  </div>
+</section>
+
+<section id="combat">
+  <div class="card">
+    <h2>🔥 Combat System</h2>
+    <p>Use elemental reactions like Melt, Vaporize, and Overload to deal more damage.</p>
+  </div>
+</section>
+
+<section id="tips">
+  <div class="card">
+    <h2>💡 Beginner Tips</h2>
+    <ul>
+      <li>Save Primogems for banners you really want</li>
+      <li>Upgrade your main team first</li>
+      <li>Explore everything for rewards</li>
+    </ul>
+
+    <button onclick="showMessage()">Click for Motivation</button>
+    <p id="msg"></p>
+  </div>
+</section>
+
+<footer>
+  <p>Made for Genshin beginners 🎮</p>
+</footer>
+
+<script>
+  function showMessage() {
+    document.getElementById("msg").innerText =
+      "Keep going! Every pro player was once a beginner ⚡";
+  }
+</script>
+
+</body>
+</html>
