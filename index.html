@@ -1,144 +1,145 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Genshin Beginner Course</title>
-
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      background: #0f172a;
-      color: white;
-    }
-
-    header {
-      background: #1e293b;
-      padding: 20px;
-      text-align: center;
-    }
-
-    h1 {
-      margin: 0;
-      color: #38bdf8;
-    }
-
-    nav {
-      display: flex;
-      justify-content: center;
-      gap: 15px;
-      background: #0b1220;
-      padding: 10px;
-    }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      padding: 8px 12px;
-      background: #334155;
-      border-radius: 8px;
-    }
-
-    nav a:hover {
-      background: #38bdf8;
-      color: black;
-    }
-
-    section {
-      padding: 20px;
-      max-width: 800px;
-      margin: auto;
-    }
-
-    .card {
-      background: #1e293b;
-      padding: 15px;
-      margin: 10px 0;
-      border-radius: 10px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 15px;
-      background: #0b1220;
-      margin-top: 20px;
-    }
-
-    button {
-      padding: 10px;
-      border: none;
-      border-radius: 8px;
-      background: #38bdf8;
-      cursor: pointer;
-      margin-top: 10px;
-    }
-
-    button:hover {
-      background: #0ea5e9;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genshin Beginner Course</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: white;
+}
+header {
+  background: linear-gradient(90deg, #6366f1, #22c55e);
+  padding: 20px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+}
+.container {
+  padding: 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+.card {
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 15px;
+  transition: transform 0.2s;
+}
+.card:hover {
+  transform: scale(1.02);
+}
+button {
+  background: #22c55e;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: white;
+}
+.progress-bar {
+  height: 10px;
+  background: #334155;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.progress {
+  height: 100%;
+  background: #22c55e;
+  width: 0%;
+}
+.quiz {
+  margin-top: 10px;
+}
+.hidden { display: none; }
+</style>
 </head>
-
 <body>
+<header>⚔️ Genshin Impact Beginner Course</header>
+<div class="container"><div class="card">
+<h2>Progress</h2>
+<div class="progress-bar"><div id="progress" class="progress"></div></div>
+</div><div id="lessonContainer"></div></div><script>
+const lessons = [
+{
+ title: "Introduction",
+ content: "Learn the basics of Genshin Impact, including exploration and combat.",
+ quiz: {
+  question: "What type of game is Genshin Impact?",
+  options: ["FPS", "Open-world RPG", "Racing", "Puzzle"],
+  answer: 1
+ }
+},
+{
+ title: "Elements",
+ content: "Elements like Pyro, Hydro, Electro interact to create reactions.",
+ quiz: {
+  question: "Which element creates Overload with Electro?",
+  options: ["Hydro", "Pyro", "Cryo", "Geo"],
+  answer: 1
+ }
+},
+{
+ title: "Characters",
+ content: "Build your team with DPS, Support, and Healers.",
+ quiz: {
+  question: "What role deals the most damage?",
+  options: ["Healer", "Support", "DPS", "Tank"],
+  answer: 2
+ }
+}
+];
 
-<header>
-  <h1>🎮 Genshin Impact Beginner Course</h1>
-  <p>Learn the basics and start your journey in Teyvat</p>
-</header>
+let progress = 0;
+const container = document.getElementById('lessonContainer');
+const progressBar = document.getElementById('progress');
 
-<nav>
-  <a href="#intro">Intro</a>
-  <a href="#characters">Characters</a>
-  <a href="#combat">Combat</a>
-  <a href="#tips">Tips</a>
-</nav>
+function renderLessons() {
+ container.innerHTML = '';
+ lessons.forEach((lesson, index) => {
+  const card = document.createElement('div');
+  card.className = 'card';
 
-<section id="intro">
-  <div class="card">
-    <h2>🌍 Introduction</h2>
-    <p>Genshin Impact is an open-world RPG where you explore Teyvat, unlock characters, and fight using elemental powers.</p>
-  </div>
-</section>
+  card.innerHTML = `
+   <h3>${lesson.title}</h3>
+   <p>${lesson.content}</p>
+   <button onclick="startQuiz(${index})">Start Quiz</button>
+   <div id="quiz${index}" class="quiz hidden"></div>
+  `;
 
-<section id="characters">
-  <div class="card">
-    <h2>⚔️ Characters</h2>
-    <p>Characters have elements like Pyro, Hydro, Electro, and more. Build a balanced team for better combat.</p>
-  </div>
-</section>
+  container.appendChild(card);
+ });
+}
 
-<section id="combat">
-  <div class="card">
-    <h2>🔥 Combat System</h2>
-    <p>Use elemental reactions like Melt, Vaporize, and Overload to deal more damage.</p>
-  </div>
-</section>
+function startQuiz(index) {
+ const quizDiv = document.getElementById('quiz' + index);
+ const lesson = lessons[index];
 
-<section id="tips">
-  <div class="card">
-    <h2>💡 Beginner Tips</h2>
-    <ul>
-      <li>Save Primogems for banners you really want</li>
-      <li>Upgrade your main team first</li>
-      <li>Explore everything for rewards</li>
-    </ul>
+ quizDiv.classList.remove('hidden');
+ quizDiv.innerHTML = `<p>${lesson.quiz.question}</p>`;
 
-    <button onclick="showMessage()">Click for Motivation</button>
-    <p id="msg"></p>
-  </div>
-</section>
+ lesson.quiz.options.forEach((opt, i) => {
+  const btn = document.createElement('button');
+  btn.innerText = opt;
+  btn.onclick = () => checkAnswer(index, i);
+  quizDiv.appendChild(btn);
+ });
+}
 
-<footer>
-  <p>Made for Genshin beginners 🎮</p>
-</footer>
+function checkAnswer(index, selected) {
+ const correct = lessons[index].quiz.answer;
+ if (selected === correct) {
+  alert('Correct!');
+  progress += 100 / lessons.length;
+  progressBar.style.width = progress + '%';
+ } else {
+  alert('Wrong answer, try again.');
+ }
+}
 
-<script>
-  function showMessage() {
-    document.getElementById("msg").innerText =
-      "Keep going! Every pro player was once a beginner ⚡";
-  }
-</script>
-
-</body>
+renderLessons();
+</script></body>
 </html>
